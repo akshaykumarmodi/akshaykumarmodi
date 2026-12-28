@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="176" viewBox="0 0 1200 176" role="img" aria-label="Currently Learning">
+  <defs>
+    <linearGradient id="clbg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#111714"/>
+      <stop offset="100%" stop-color="#0d1210"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="1198.5" height="174.5" rx="14" fill="url(#clbg)" stroke="#25362d" stroke-width="1.5"/>
+
+  <g transform="translate(30, 26)" fill="none" stroke="#d8b96a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="10,1 3,11 9.2,11 8,19 16.5,8.5 10.2,8.5" fill="#d8b96a" fill-opacity="0.22"/>
+  </g>
+  <text x="58" y="42" fill="#f1f6f2" font-size="22" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Currently Learning</text>
+  <text x="1170" y="41" text-anchor="end" fill="#8fa297" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Growing consistently — one concept at a time</text>
+  <line x1="30" y1="58" x2="1170" y2="58" stroke="#1e2b24" stroke-width="1"/>
+
+  
+  <g transform="translate(30, 76)">
+    <rect x="0" y="0" width="272" height="76" rx="10" fill="#131a16" stroke="#25362d" stroke-width="1.2"/>
+    <text x="16" y="27" fill="#6db57f" font-size="12" font-weight="700" font-family="'SF Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">01</text>
+    <rect x="190" y="11" width="68" height="20" rx="10" fill="#192820" stroke="#2f4d3b" stroke-width="1"/>
+    <text x="224" y="24.5" text-anchor="middle" fill="#94ce9f" font-size="10" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">In progress</text>
+    <text x="16" y="48" fill="#f1f6f2" font-size="14" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Data Structures &amp; Algorithms</text>
+    <text x="16" y="65" fill="#8fa297" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Problem solving in C++ &amp; Python</text>
+  </g>
+  <g transform="translate(318, 76)">
+    <rect x="0" y="0" width="272" height="76" rx="10" fill="#131a16" stroke="#25362d" stroke-width="1.2"/>
+    <text x="16" y="27" fill="#6db57f" font-size="12" font-weight="700" font-family="'SF Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">02</text>
+    <rect x="190" y="11" width="68" height="20" rx="10" fill="#192820" stroke="#2f4d3b" stroke-width="1"/>
+    <text x="224" y="24.5" text-anchor="middle" fill="#94ce9f" font-size="10" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Exploring</text>
+    <text x="16" y="48" fill="#f1f6f2" font-size="14" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">System Design</text>
+    <text x="16" y="65" fill="#8fa297" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Clean architecture &amp; scalable APIs</text>
+  </g>
+  <g transform="translate(606, 76)">
+    <rect x="0" y="0" width="272" height="76" rx="10" fill="#131a16" stroke="#25362d" stroke-width="1.2"/>
+    <text x="16" y="27" fill="#6db57f" font-size="12" font-weight="700" font-family="'SF Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">03</text>
+    <rect x="190" y="11" width="68" height="20" rx="10" fill="#192820" stroke="#2f4d3b" stroke-width="1"/>
+    <text x="224" y="24.5" text-anchor="middle" fill="#94ce9f" font-size="10" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Building</text>
+    <text x="16" y="48" fill="#f1f6f2" font-size="14" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">AI / ML &amp; LLM Engineering</text>
+    <text x="16" y="65" fill="#8fa297" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Open-weight models &amp; agentic workflows</text>
+  </g>
+  <g transform="translate(894, 76)">
+    <rect x="0" y="0" width="272" height="76" rx="10" fill="#131a16" stroke="#25362d" stroke-width="1.2"/>
+    <text x="16" y="27" fill="#6db57f" font-size="12" font-weight="700" font-family="'SF Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace">04</text>
+    <rect x="190" y="11" width="68" height="20" rx="10" fill="#192820" stroke="#2f4d3b" stroke-width="1"/>
+    <text x="224" y="24.5" text-anchor="middle" fill="#94ce9f" font-size="10" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Sharpening</text>
+    <text x="16" y="48" fill="#f1f6f2" font-size="14" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Full-Stack Web Dev</text>
+    <text x="16" y="65" fill="#8fa297" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">TypeScript, React 19 &amp; backend internals</text>
+  </g>
+</svg>
