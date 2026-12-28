@@ -12,8 +12,18 @@
     <clipPath id="tsTopClip">
       <rect x="16" y="0" width="1168" height="4"/>
     </clipPath>
+    <clipPath id="tsBodyClip">
+      <rect x="0" y="0" width="1200" height="272" rx="14"/>
+    </clipPath>
   </defs>
-  <rect x="0.75" y="0.75" width="1198.5" height="270.5" rx="14" fill="url(#tsbg)" stroke="#25362d" stroke-width="1.5"/>
+  <g clip-path="url(#tsBodyClip)">
+    <g opacity="0">
+    <animate attributeName="opacity" values="0;1" dur="0.35s" begin="1.55s" fill="freeze"/>
+    <g transform="translate(600,136)">
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="0.88;1.00" dur="0.90s" begin="1.55s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+        <g transform="translate(-600,-136)">
+          <rect x="0.75" y="0.75" width="1198.5" height="270.5" rx="14" fill="url(#tsbg)" stroke="#25362d" stroke-width="1.5"/>
   <g clip-path="url(#tsTopClip)">
     <rect x="-260" y="1" width="260" height="2" rx="1" fill="url(#tsbar)">
       <animate attributeName="x" values="-260;1240" dur="6s" repeatCount="indefinite"/>
@@ -149,5 +159,14 @@
     </rect>
     <text x="15" y="23" fill="#edf4ef" font-size="13.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">System Design</text>
     <text x="15" y="40" fill="#869b8e" font-size="11" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Clean Architecture</text>
+  </g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <circle cx="600" cy="136" r="18" fill="none" stroke="#9ad6a6" stroke-width="2.6" opacity="0">
+    <animate attributeName="r" values="18;635" dur="1.05s" begin="1.55s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+    <animate attributeName="opacity" values="0;0.55;0" keyTimes="0;0.2;1" dur="1.05s" begin="1.55s" fill="freeze"/>
+  </circle>
   </g>
 </svg>

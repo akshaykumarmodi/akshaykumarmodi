@@ -16,6 +16,27 @@ def esc(text: str) -> str:
     return html.escape(text, quote=False)
 
 
+def wrap_portal_entrance(inner: str, w: int, h: int, delay: float, dur: float = 0.85, scale_from: float = 0.88) -> str:
+    """Wrap SVG body content with a smooth sequential portal zoom-in reveal."""
+    cx, cy = w / 2, h / 2
+    max_r = int(((w ** 2 + h ** 2) ** 0.5) / 2) + 20
+    return f'''<g opacity="0">
+    <animate attributeName="opacity" values="0;1" dur="0.35s" begin="{delay:.2f}s" fill="freeze"/>
+    <g transform="translate({cx:.0f},{cy:.0f})">
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="{scale_from:.2f};1.00" dur="{dur:.2f}s" begin="{delay:.2f}s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+        <g transform="translate(-{cx:.0f},-{cy:.0f})">
+          {inner}
+        </g>
+      </g>
+    </g>
+  </g>
+  <circle cx="{cx:.0f}" cy="{cy:.0f}" r="18" fill="none" stroke="#9ad6a6" stroke-width="2.6" opacity="0">
+    <animate attributeName="r" values="18;{max_r}" dur="{dur + 0.15:.2f}s" begin="{delay:.2f}s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+    <animate attributeName="opacity" values="0;0.55;0" keyTimes="0;0.2;1" dur="{dur + 0.15:.2f}s" begin="{delay:.2f}s" fill="freeze"/>
+  </circle>'''
+
+
 def write_svg(name: str, content: str) -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
     (ASSETS / name).write_text(content, encoding="utf-8")
@@ -85,11 +106,7 @@ def build_nav_bar() -> str:
     </clipPath>
   </defs>
   <g clip-path="url(#navClip)">
-    <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="#101513"/>
-    {"".join(items)}
-    <rect x="-240" y="0" width="240" height="1.8" fill="url(#navSweep)">
-      <animate attributeName="x" values="-240;{w + 40}" dur="7.5s" repeatCount="indefinite"/>
-    </rect>
+    {wrap_portal_entrance(f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="#101513"/>' + "".join(items) + f'<rect x="-240" y="0" width="240" height="1.8" fill="url(#navSweep)"><animate attributeName="x" values="-240;{w + 40}" dur="7.5s" repeatCount="indefinite"/></rect>', w, h, delay=0.40, dur=0.75, scale_from=0.92)}
   </g>
   <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="none" stroke="#233229" stroke-width="1"/>
 </svg>
@@ -165,8 +182,12 @@ def build_tech_stack() -> str:
     <clipPath id="tsTopClip">
       <rect x="16" y="0" width="{w - 32}" height="4"/>
     </clipPath>
+    <clipPath id="tsBodyClip">
+      <rect x="0" y="0" width="{w}" height="{h}" rx="14"/>
+    </clipPath>
   </defs>
-  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="14" fill="url(#tsbg)" stroke="#25362d" stroke-width="1.5"/>
+  <g clip-path="url(#tsBodyClip)">
+    {wrap_portal_entrance(f'''<rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="14" fill="url(#tsbg)" stroke="#25362d" stroke-width="1.5"/>
   <g clip-path="url(#tsTopClip)">
     <rect x="-260" y="1" width="260" height="2" rx="1" fill="url(#tsbar)">
       <animate attributeName="x" values="-260;{w + 40}" dur="6s" repeatCount="indefinite"/>
@@ -182,7 +203,8 @@ def build_tech_stack() -> str:
   <text x="{w - 30}" y="42" text-anchor="end" fill="#8fa297" font-size="12.5" font-family="{FONT}">Core languages, frameworks &amp; CS foundations</text>
   <line x1="30" y1="58" x2="{w - 30}" y2="58" stroke="#1e2b24" stroke-width="1"/>
 
-  {"".join(cols_svg)}
+  {"".join(cols_svg)}''', w, h, delay=1.55, dur=0.90, scale_from=0.88)}
+  </g>
 </svg>
 '''
 
@@ -197,6 +219,7 @@ def build_project_card(
     meta: str,
     accent: str,
     icon_kind: str,
+    delay: float = 1.9,
 ) -> None:
     w, h = 588, 198
 
@@ -229,8 +252,12 @@ def build_project_card(
       <stop offset="0%" stop-color="{accent}" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
     </radialGradient>
+    <clipPath id="projBodyClip">
+      <rect x="0" y="0" width="{w}" height="{h}" rx="12"/>
+    </clipPath>
   </defs>
-  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="12" fill="url(#pbg)" stroke="#25362d" stroke-width="1.5"/>
+  <g clip-path="url(#projBodyClip)">
+    {wrap_portal_entrance(f'''<rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="12" fill="url(#pbg)" stroke="#25362d" stroke-width="1.5"/>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="12" fill="url(#pglow)">
     <animate attributeName="opacity" values="0.5;1;0.5" dur="4.4s" repeatCount="indefinite"/>
   </rect>
@@ -258,7 +285,8 @@ def build_project_card(
   <!-- Footer -->
   <line x1="26" y1="164" x2="{w - 26}" y2="164" stroke="#1f2b25" stroke-width="1"/>
   <text x="26" y="182" fill="#7d9487" font-size="11.5" font-family="{MONO}">{esc(meta)}</text>
-  <text x="{w - 26}" y="182" text-anchor="end" fill="#6f9e7a" font-size="11.5" font-weight="600" font-family="{FONT}">github.com/akshaykumarmodi</text>
+  <text x="{w - 26}" y="182" text-anchor="end" fill="#6f9e7a" font-size="11.5" font-weight="600" font-family="{FONT}">github.com/akshaykumarmodi</text>''', w, h, delay=delay, dur=0.80, scale_from=0.86)}
+  </g>
 </svg>
 '''
     write_svg(filename, svg)
@@ -301,8 +329,12 @@ def build_currently_learning() -> str:
     <clipPath id="clClip">
       <rect x="16" y="0" width="{w - 32}" height="4"/>
     </clipPath>
+    <clipPath id="clBodyClip">
+      <rect x="0" y="0" width="{w}" height="{h}" rx="14"/>
+    </clipPath>
   </defs>
-  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="14" fill="url(#clbg)" stroke="#25362d" stroke-width="1.5"/>
+  <g clip-path="url(#clBodyClip)">
+    {wrap_portal_entrance(f'''<rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="14" fill="url(#clbg)" stroke="#25362d" stroke-width="1.5"/>
   <g clip-path="url(#clClip)">
     <rect x="-220" y="1" width="220" height="2" rx="1" fill="url(#clBeam)">
       <animate attributeName="x" values="-220;{w + 40}" dur="5.6s" begin="1.2s" repeatCount="indefinite"/>
@@ -318,7 +350,8 @@ def build_currently_learning() -> str:
   <text x="{w - 30}" y="41" text-anchor="end" fill="#8fa297" font-size="12.5" font-family="{FONT}">Growing consistently — one concept at a time</text>
   <line x1="30" y1="58" x2="{w - 30}" y2="58" stroke="#1e2b24" stroke-width="1"/>
 
-  {"".join(cards)}
+  {"".join(cards)}''', w, h, delay=2.95, dur=0.90, scale_from=0.88)}
+  </g>
 </svg>
 '''
 
@@ -337,6 +370,7 @@ def main() -> None:
         "61 commits · Live on Vercel",
         "#7ec48d",
         "shield",
+        delay=1.90,
     )
     build_project_card(
         "project-ai-tutor.svg",
@@ -348,6 +382,7 @@ def main() -> None:
         "8 commits · Live on Vercel",
         "#8fd0a0",
         "brain",
+        delay=2.15,
     )
     build_project_card(
         "project-nagaraksha.svg",
@@ -359,6 +394,7 @@ def main() -> None:
         "7 commits · Public Repo",
         "#75b886",
         "city",
+        delay=2.40,
     )
     build_project_card(
         "project-portfolio.svg",
@@ -370,6 +406,7 @@ def main() -> None:
         "90 commits · Live Website",
         "#9fd4aa",
         "layers",
+        delay=2.65,
     )
 
 

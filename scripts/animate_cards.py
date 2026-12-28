@@ -201,6 +201,7 @@ def build_profile_animated() -> None:
     w, h = 560, 1000
     uri = png_to_jpeg_data_uri(ASSETS / "profile-card.png", quality=92)
     cx, cy, r = 280, 196, 163
+    delay = 0.70
 
     # Expanding concentric portal aperture rings behind avatar ring
     avatar_portal = []
@@ -218,8 +219,8 @@ def build_profile_animated() -> None:
       <rect x="0" y="0" width="{w}" height="{h}" rx="24"/>
     </clipPath>
     <clipPath id="profPortalReveal">
-      <circle cx="{cx}" cy="{cy}" r="960">
-        <animate attributeName="r" values="100;960" dur="1.5s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+      <circle cx="{cx}" cy="{cy}" r="0">
+        <animate attributeName="r" values="0;960" dur="1.15s" begin="{delay}s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
       </circle>
     </clipPath>
     <linearGradient id="ringSpin" x1="0" y1="0" x2="1" y2="1">
@@ -235,10 +236,16 @@ def build_profile_animated() -> None:
     </linearGradient>
   </defs>
 
-  <g clip-path="url(#profClip)">
+  <g clip-path="url(#profClip)" opacity="0">
+    <animate attributeName="opacity" values="0;1" dur="0.45s" begin="{delay}s" fill="freeze"/>
     <rect x="0" y="0" width="{w}" height="{h}" fill="#0d1210"/>
     <g clip-path="url(#profPortalReveal)">
-      <image href="{uri}" x="0" y="0" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>
+      <g transform="translate({cx}, {cy})">
+        <g>
+          <animateTransform attributeName="transform" type="scale" values="1.16;1.00" dur="1.15s" begin="{delay}s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+          <image href="{uri}" x="-{cx}" y="-{cy}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>
+        </g>
+      </g>
 
       <!-- Expanding concentric portal zoom rings around portrait -->
       {"".join(avatar_portal)}
@@ -256,9 +263,9 @@ def build_profile_animated() -> None:
     </g>
 
     <!-- Portal reveal opening edge -->
-    <circle cx="{cx}" cy="{cy}" r="100" fill="none" stroke="#9ad6a6" stroke-width="4" opacity="0.8">
-      <animate attributeName="r" values="100;960" dur="1.5s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
-      <animate attributeName="opacity" values="0.8;0" dur="1.5s" fill="freeze"/>
+    <circle cx="{cx}" cy="{cy}" r="60" fill="none" stroke="#9ad6a6" stroke-width="4.5" opacity="0">
+      <animate attributeName="r" values="60;960" dur="1.15s" begin="{delay}s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+      <animate attributeName="opacity" values="0;0.85;0" keyTimes="0;0.15;1" dur="1.15s" begin="{delay}s" fill="freeze"/>
     </circle>
 
     <!-- Traveling top border glint -->
@@ -277,6 +284,7 @@ def build_profile_animated() -> None:
 def build_intro_animated() -> None:
     w, h = 1240, 1000
     uri = png_to_jpeg_data_uri(ASSETS / "intro-about-card.png", quality=90)
+    delay = 0.95
 
     # Gentle misty dust particles rising above the Himalayan mountain range
     motes = [
@@ -324,8 +332,8 @@ def build_intro_animated() -> None:
       <rect x="0" y="0" width="{w}" height="{h}" rx="24"/>
     </clipPath>
     <clipPath id="introPortalReveal">
-      <circle cx="915" cy="246" r="1320">
-        <animate attributeName="r" values="65;1320" dur="1.7s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+      <circle cx="915" cy="246" r="0">
+        <animate attributeName="r" values="0;1320" dur="1.25s" begin="{delay}s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
       </circle>
     </clipPath>
     <clipPath id="monitorPortalMask">
@@ -351,10 +359,16 @@ def build_intro_animated() -> None:
     </clipPath>
   </defs>
 
-  <g clip-path="url(#introClip)">
+  <g clip-path="url(#introClip)" opacity="0">
+    <animate attributeName="opacity" values="0;1" dur="0.45s" begin="{delay}s" fill="freeze"/>
     <rect x="0" y="0" width="{w}" height="{h}" fill="#0d1210"/>
     <g clip-path="url(#introPortalReveal)">
-      <image href="{uri}" x="0" y="0" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>
+      <g transform="translate(620, 500)">
+        <g>
+          <animateTransform attributeName="transform" type="scale" values="1.12;1.00" dur="1.25s" begin="{delay}s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+          <image href="{uri}" x="-620" y="-500" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>
+        </g>
+      </g>
 
       <!-- Warm breathing desk lamp glow cone -->
       <ellipse cx="1060" cy="145" rx="280" ry="220" fill="url(#deskLampGlow)">
@@ -388,9 +402,9 @@ def build_intro_animated() -> None:
     </g>
 
     <!-- Portal reveal opening edge -->
-    <circle cx="915" cy="246" r="65" fill="none" stroke="#9ad6a6" stroke-width="5" opacity="0.82">
-      <animate attributeName="r" values="65;1320" dur="1.7s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
-      <animate attributeName="opacity" values="0.82;0.35;0" keyTimes="0;0.55;1" dur="1.7s" fill="freeze"/>
+    <circle cx="915" cy="246" r="65" fill="none" stroke="#9ad6a6" stroke-width="5" opacity="0">
+      <animate attributeName="r" values="65;1320" dur="1.25s" begin="{delay}s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+      <animate attributeName="opacity" values="0;0.82;0.3;0" keyTimes="0;0.14;0.55;1" dur="1.25s" begin="{delay}s" fill="freeze"/>
     </circle>
 
     <!-- Smooth traveling border glint across top edge -->

@@ -523,8 +523,19 @@ def render_right_sidebar_svg(stats: dict) -> str:
     <clipPath id="rsTopClip">
       <rect x="12" y="0" width="{w - 24}" height="4"/>
     </clipPath>
+    <clipPath id="rsReveal">
+      <circle cx="{w // 2}" cy="{h // 2}" r="0">
+        <animate attributeName="r" values="0;420" dur="1.05s" begin="1.20s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+      </circle>
+    </clipPath>
   </defs>
 
+  <g clip-path="url(#rsReveal)" opacity="0">
+    <animate attributeName="opacity" values="0;1" dur="0.4s" begin="1.20s" fill="freeze"/>
+    <g transform="translate({w // 2}, {h // 2})">
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="0.84;1.00" dur="0.95s" begin="1.20s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+        <g transform="translate(-{w // 2}, -{h // 2})">
   <!-- Card 1: GitHub Stats -->
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{stats_h - 1.5}" rx="12" fill="url(#rsBg1)" stroke="#25362d" stroke-width="1.4"/>
   <g clip-path="url(#rsTopClip)">
@@ -578,6 +589,14 @@ def render_right_sidebar_svg(stats: dict) -> str:
   {earned}
   {"".join(slots)}
   <text x="{w - 18}" y="{h - 10}" text-anchor="end" fill="#7ea988" font-size="8.2" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Actual GitHub achievements →</text>
+        </g>
+      </g>
+    </g>
+  </g>
+  <circle cx="{w // 2}" cy="{h // 2}" r="20" fill="none" stroke="#9ad6a6" stroke-width="3" opacity="0">
+    <animate attributeName="r" values="20;420" dur="1.05s" begin="1.20s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+    <animate attributeName="opacity" values="0;0.7;0" keyTimes="0;0.2;1" dur="1.05s" begin="1.20s" fill="freeze"/>
+  </circle>
 </svg>
 '''
 
