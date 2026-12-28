@@ -33,10 +33,10 @@
 
 <br /><br />
 
-<!-- 4. Contact Links (GitHub, LinkedIn, YouTube verified; Instagram URL pending) -->
+<!-- 4. Contact Links (GitHub, LinkedIn, Instagram & YouTube verified) -->
 <img src="./assets/section-contact.svg" alt="Credits & contact" width="100%" />
 
-<p align="center"><a href="https://github.com/akshaykumarmodi"><img src="./assets/btn-github.svg" alt="GitHub" width="24%" /></a>&nbsp;<a href="https://www.linkedin.com/in/akshay-kumar-modi-27306637b/"><img src="./assets/btn-linkedin.svg" alt="LinkedIn" width="24%" /></a>&nbsp;<img src="./assets/btn-instagram.svg" alt="Instagram (coming soon)" width="24%" />&nbsp;<a href="https://www.youtube.com/channel/UCNaf8zINMjwiHdwAKFVKJCg"><img src="./assets/btn-youtube.svg?v=2" alt="YouTube — Akshay kumar modi" width="24%" /></a></p>
+<p align="center"><a href="https://github.com/akshaykumarmodi"><img src="./assets/btn-github.svg" alt="GitHub" width="24%" /></a>&nbsp;<a href="https://www.linkedin.com/in/akshay-kumar-modi-27306637b/"><img src="./assets/btn-linkedin.svg" alt="LinkedIn" width="24%" /></a>&nbsp;<a href="https://www.instagram.com/akshaykumar.modi/"><img src="./assets/btn-instagram.svg?v=2" alt="Instagram — @akshaykumar.modi" width="24%" /></a>&nbsp;<a href="https://www.youtube.com/channel/UCNaf8zINMjwiHdwAKFVKJCg"><img src="./assets/btn-youtube.svg?v=2" alt="YouTube — Akshay kumar modi" width="24%" /></a></p>
 
 <br />
 

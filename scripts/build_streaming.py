@@ -346,7 +346,7 @@ def build_contact_bar() -> None:
     buttons = [
         ("btn-github.svg", "GitHub", "akshaykumarmodi", "#0f7c6c", "github"),
         ("btn-linkedin.svg", "LinkedIn", "Verified profile", "#d9642c", "linkedin"),
-        ("btn-instagram.svg", "Instagram", "Coming soon", "#8a6118", "instagram"),
+        ("btn-instagram.svg", "Instagram", "@akshaykumar.modi", "#8a6118", "instagram"),
         ("btn-youtube.svg", "YouTube", "Akshay kumar modi", "#a9432a", "youtube"),
     ]
     w, h = 282, 68
