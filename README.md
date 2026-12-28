@@ -1,14 +1,14 @@
 <div align="center">
 
-<!-- 1. Cinematic Streaming Banner (CSS Ken Burns zoom + dark fades) -->
-<a href="https://github.com/akshaykumarmodi">
-  <img src="./assets/hero-banner.svg" alt="AN AKSHAY ORIGINAL — Akshay Modi: First-year student at NST-RU. Coder, learner, dreamer. Now streaming: Season 1, learning DSA, AI/ML and System Design." width="100%" />
+<!-- 1. Cinematic Streaming Banner (CSS Ken Burns zoom + dark fades — clicks straight to projects) -->
+<a href="#projects">
+  <img src="./assets/hero-banner.svg" alt="AN AKSHAY ORIGINAL — Akshay Modi: First-year student at NST-RU. Coder, learner, dreamer. Now streaming: Season 1, learning DSA, AI/ML and System Design. Click to watch projects." width="100%" />
 </a>
 
 <br /><br />
 
 <!-- 2. My Repositories — Separate clickable poster SVGs that zoom in turn -->
-<a id="projects"></a>
+<h2 id="projects"><a name="projects"></a></h2>
 <img src="./assets/section-repos.svg" alt="My repositories" width="100%" />
 
 <p align="center"><a href="https://github.com/akshaykumarmodi/Trust-Mesh-prefect-version"><img src="./assets/poster-trustmesh.svg" alt="TrustMesh — A trust network against AI slop. React, FastAPI, SQLite." width="32.5%" /></a>&nbsp;<a href="https://github.com/akshaykumarmodi/final-portfolio"><img src="./assets/poster-portfolio.svg" alt="Portfolio — Personal developer website. TypeScript, React, Three.js." width="32.5%" /></a>&nbsp;<a href="https://github.com/akshaykumarmodi/Student-AI-Tutor"><img src="./assets/poster-ai-tutor.svg" alt="Student AI Tutor — AI academic learning assistant. JavaScript, Express, LLMs." width="32.5%" /></a></p>
@@ -27,7 +27,6 @@
 <br />
 
 <!-- 3. Continue Learning — Sideways-scrolling marquee -->
-<a id="about"></a>
 <img src="./assets/section-learning.svg" alt="Continue learning" width="100%" />
 
 <img src="./assets/continue-learning.svg" alt="Continue learning: C++, Python, JavaScript, React and Git" width="100%" />

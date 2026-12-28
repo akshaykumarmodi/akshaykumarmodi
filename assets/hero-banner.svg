@@ -85,11 +85,8 @@
     <rect x="52" y="324" width="222" height="52" rx="8" fill="#ffffff"/>
     <text x="82" y="357" font-size="19" font-weight="700" fill="#0c0a09">&#9654;&#160;&#160;Watch projects</text>
 
-    <rect x="290" y="324" width="142" height="52" rx="8" fill="#2c2622" stroke="#4a4039" stroke-width="1.2"/>
-    <text x="328" y="357" font-size="19" font-weight="700" fill="#ffffff">&#9432;&#160;&#160;About</text>
-
-    <rect x="448" y="335" width="88" height="30" rx="5" fill="#181412" stroke="#0f7c6c" stroke-width="1.2"/>
-    <text x="492" y="355" text-anchor="middle" font-size="13" font-weight="700" fill="#63c7b6" letter-spacing="1.2">SEASON 1</text>
+    <rect x="292" y="335" width="96" height="30" rx="5" fill="#181412" stroke="#0f7c6c" stroke-width="1.2"/>
+    <text x="340" y="355" text-anchor="middle" font-size="13" font-weight="700" fill="#63c7b6" letter-spacing="1.2">SEASON 1</text>
   </g>
 </g>
 <rect x="0.75" y="0.75" width="1198.5" height="438.5" rx="16" fill="none" stroke="#2c2520" stroke-width="1.5"/>
