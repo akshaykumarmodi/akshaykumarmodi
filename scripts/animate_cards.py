@@ -59,11 +59,48 @@ def build_hero_animated() -> None:
             f'</circle>'
         )
 
+    # Concentric portal rings radiating out of the GitHub Octocat laptop screen (956, 262)
+    portal_rings = []
+    for i in range(4):
+        begin = i * 1.1
+        portal_rings.append(
+            f'<circle cx="956" cy="262" r="28" fill="none" stroke="url(#portalStroke)" stroke-width="2.2" opacity="0">'
+            f'<animate attributeName="r" values="30;210" dur="4.4s" begin="{begin:.1f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;0.58;0.18;0" keyTimes="0;0.15;0.65;1" dur="4.4s" begin="{begin:.1f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="stroke-width" values="3.2;0.8" dur="4.4s" begin="{begin:.1f}s" repeatCount="indefinite"/>'
+            f'</circle>'
+        )
+
+    # Subtle warp streak lines expanding outward from the portal center (956, 262)
+    warp_rays = []
+    for angle in range(0, 360, 30):
+        warp_rays.append(
+            f'<g transform="translate(956,262) rotate({angle})">'
+            f'<line x1="44" y1="0" x2="72" y2="0" stroke="#9ad6a6" stroke-width="1.3" stroke-linecap="round" opacity="0">'
+            f'<animate attributeName="x1" values="42;175" dur="3.6s" begin="{(angle % 120) / 40.0:.2f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="x2" values="58;235" dur="3.6s" begin="{(angle % 120) / 40.0:.2f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;0.42;0" keyTimes="0;0.3;1" dur="3.6s" begin="{(angle % 120) / 40.0:.2f}s" repeatCount="indefinite"/>'
+            f'</line></g>'
+        )
+
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Akshay Kumar Modi — Code. Create. Keep Growing.">
   <defs>
     <clipPath id="heroClip">
       <rect x="0" y="0" width="{w}" height="{h}" rx="18"/>
     </clipPath>
+    <clipPath id="portalRevealClip">
+      <circle cx="956" cy="262" r="1450">
+        <animate attributeName="r" values="55;1450" keyTimes="0;1" dur="1.7s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+      </circle>
+    </clipPath>
+    <clipPath id="laptopPortalMask">
+      <rect x="745" y="138" width="420" height="240" rx="14"/>
+    </clipPath>
+    <linearGradient id="portalStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b8e8c0"/>
+      <stop offset="50%" stop-color="#6fc485"/>
+      <stop offset="100%" stop-color="#d8c37e"/>
+    </linearGradient>
     <linearGradient id="topBeam" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#7ec48d" stop-opacity="0"/>
       <stop offset="50%" stop-color="#b4e2bc" stop-opacity="0.85"/>
@@ -79,7 +116,8 @@ def build_hero_animated() -> None:
       <stop offset="100%" stop-color="#f2d58a" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="octoGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#d8f0dc" stop-opacity="0.18"/>
+      <stop offset="0%" stop-color="#d8f0dc" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#6fc485" stop-opacity="0.1"/>
       <stop offset="100%" stop-color="#8cc697" stop-opacity="0"/>
     </radialGradient>
     <clipPath id="underlineClip">
@@ -88,36 +126,62 @@ def build_hero_animated() -> None:
   </defs>
 
   <g clip-path="url(#heroClip)">
-    <image href="{uri}" x="0" y="0" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>
+    <!-- Dark backdrop visible during the opening portal zoom reveal -->
+    <rect x="0" y="0" width="{w}" height="{h}" fill="#0c110f"/>
 
-    <!-- Subtle warm ambient desk light breathing -->
-    <ellipse cx="980" cy="180" rx="420" ry="260" fill="url(#lampBreath)">
-      <animate attributeName="opacity" values="0.35;0.9;0.35" dur="5.8s" repeatCount="indefinite"/>
-    </ellipse>
+    <!-- Portal zoom entrance + subtle continuous depth breathing -->
+    <g clip-path="url(#portalRevealClip)">
+      <g transform="translate(800, 224)">
+        <g>
+          <animateTransform attributeName="transform" type="scale"
+            values="1.18;1.00;1.00;1.032;1.00"
+            keyTimes="0;0.14;0.22;0.62;1"
+            dur="12s" repeatCount="indefinite"
+            calcMode="spline" keySplines="0.16 1 0.3 1;0 0 1 1;0.42 0 0.58 1;0.42 0 0.58 1"/>
+          <image href="{uri}" x="-800" y="-224" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>
+        </g>
+      </g>
 
-    <!-- Soft breathing halo behind GitHub Octocat laptop logo -->
-    <circle cx="956" cy="262" r="68" fill="url(#octoGlow)">
-      <animate attributeName="r" values="58;76;58" dur="4.2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.3;0.85;0.3" dur="4.2s" repeatCount="indefinite"/>
-    </circle>
+      <!-- Subtle warm ambient desk light breathing -->
+      <ellipse cx="980" cy="180" rx="420" ry="260" fill="url(#lampBreath)">
+        <animate attributeName="opacity" values="0.35;0.9;0.35" dur="5.8s" repeatCount="indefinite"/>
+      </ellipse>
 
-    <!-- Sweeping sage light glint along script underline -->
-    <g clip-path="url(#underlineClip)">
-      <rect x="0" y="199" width="140" height="3" fill="url(#glintSweep)">
-        <animate attributeName="x" values="20;560" dur="3.8s" repeatCount="indefinite"/>
+      <!-- Soft breathing portal halo + concentric tunnel rings on Octocat laptop -->
+      <circle cx="956" cy="262" r="78" fill="url(#octoGlow)">
+        <animate attributeName="r" values="62;92;62" dur="4.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.35;0.95;0.35" dur="4.2s" repeatCount="indefinite"/>
+      </circle>
+      <g clip-path="url(#laptopPortalMask)">
+        {"".join(portal_rings)}
+        {"".join(warp_rays)}
+      </g>
+
+      <!-- Sweeping sage light glint along script underline -->
+      <g clip-path="url(#underlineClip)">
+        <rect x="0" y="199" width="140" height="3" fill="url(#glintSweep)">
+          <animate attributeName="x" values="20;560" dur="3.8s" repeatCount="indefinite"/>
+        </rect>
+      </g>
+
+      <!-- Softly blinking terminal cursor next to subtitle </> -->
+      <rect x="572" y="281" width="2.6" height="20" rx="1" fill="#8fd09c">
+        <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.48;0.52;1" dur="1.15s" repeatCount="indefinite"/>
       </rect>
+
+      <!-- Subtle drifting bokeh / dust motes -->
+      {"".join(mote_svg)}
+
+      <!-- Sequential tech rail icon pulse -->
+      {"".join(rail_pulses)}
     </g>
 
-    <!-- Softly blinking terminal cursor next to subtitle </> -->
-    <rect x="572" y="281" width="2.6" height="20" rx="1" fill="#8fd09c">
-      <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.48;0.52;1" dur="1.15s" repeatCount="indefinite"/>
-    </rect>
-
-    <!-- Subtle drifting bokeh / dust motes -->
-    {"".join(mote_svg)}
-
-    <!-- Sequential tech rail icon pulse -->
-    {"".join(rail_pulses)}
+    <!-- Expanding glowing portal iris edge during opening reveal -->
+    <circle cx="956" cy="262" r="55" fill="none" stroke="#9ad6a6" stroke-width="5" opacity="0.85">
+      <animate attributeName="r" values="55;1450" dur="1.7s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+      <animate attributeName="opacity" values="0.85;0.45;0" keyTimes="0;0.55;1" dur="1.7s" fill="freeze"/>
+      <animate attributeName="stroke-width" values="7;2;0" dur="1.7s" fill="freeze"/>
+    </circle>
 
     <!-- Smooth traveling border glint across top edge -->
     <rect x="-260" y="0" width="260" height="2.6" fill="url(#topBeam)">
@@ -138,10 +202,25 @@ def build_profile_animated() -> None:
     uri = png_to_jpeg_data_uri(ASSETS / "profile-card.png", quality=92)
     cx, cy, r = 280, 196, 163
 
+    # Expanding concentric portal aperture rings behind avatar ring
+    avatar_portal = []
+    for i in range(3):
+        avatar_portal.append(
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#85cc94" stroke-width="2.2" opacity="0">'
+            f'<animate attributeName="r" values="{r};{r + 62}" dur="4.2s" begin="{i * 1.4:.1f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;0.42;0" keyTimes="0;0.2;1" dur="4.2s" begin="{i * 1.4:.1f}s" repeatCount="indefinite"/>'
+            f'</circle>'
+        )
+
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Akshay Kumar Modi Profile Card">
   <defs>
     <clipPath id="profClip">
       <rect x="0" y="0" width="{w}" height="{h}" rx="24"/>
+    </clipPath>
+    <clipPath id="profPortalReveal">
+      <circle cx="{cx}" cy="{cy}" r="960">
+        <animate attributeName="r" values="100;960" dur="1.5s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+      </circle>
     </clipPath>
     <linearGradient id="ringSpin" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#a6dbb0" stop-opacity="0.95"/>
@@ -157,17 +236,29 @@ def build_profile_animated() -> None:
   </defs>
 
   <g clip-path="url(#profClip)">
-    <image href="{uri}" x="0" y="0" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>
+    <rect x="0" y="0" width="{w}" height="{h}" fill="#0d1210"/>
+    <g clip-path="url(#profPortalReveal)">
+      <image href="{uri}" x="0" y="0" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>
 
-    <!-- Subtle rotating sage light ring around portrait -->
-    <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="url(#ringSpin)" stroke-width="4.2">
-      <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="9s" repeatCount="indefinite"/>
-    </circle>
+      <!-- Expanding concentric portal zoom rings around portrait -->
+      {"".join(avatar_portal)}
 
-    <!-- Gentle pulse around </> avatar badge -->
-    <circle cx="388" cy="304" r="32" fill="none" stroke="#8ad198" stroke-width="2" opacity="0">
-      <animate attributeName="r" values="30;41;41" dur="3.4s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.7;0;0" dur="3.4s" repeatCount="indefinite"/>
+      <!-- Subtle rotating sage light ring around portrait -->
+      <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="url(#ringSpin)" stroke-width="4.2">
+        <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="9s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Gentle pulse around </> avatar badge -->
+      <circle cx="388" cy="304" r="32" fill="none" stroke="#8ad198" stroke-width="2" opacity="0">
+        <animate attributeName="r" values="30;41;41" dur="3.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;0;0" dur="3.4s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Portal reveal opening edge -->
+    <circle cx="{cx}" cy="{cy}" r="100" fill="none" stroke="#9ad6a6" stroke-width="4" opacity="0.8">
+      <animate attributeName="r" values="100;960" dur="1.5s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+      <animate attributeName="opacity" values="0.8;0" dur="1.5s" fill="freeze"/>
     </circle>
 
     <!-- Traveling top border glint -->
@@ -216,10 +307,29 @@ def build_intro_animated() -> None:
       <animate attributeName="opacity" values="0.02;0.07;0.02" dur="16s" repeatCount="indefinite"/>
     </ellipse>'''
 
+    # Layered portal zoom rings radiating from the </> desktop monitor center (915, 246)
+    mon_rings = []
+    for i in range(4):
+        mon_rings.append(
+            f'<g transform="translate(915, 246)">'
+            f'<rect x="-78" y="-44" width="156" height="88" rx="14" fill="none" stroke="#8ed19b" stroke-width="2" opacity="0">'
+            f'<animateTransform attributeName="transform" type="scale" values="0.45;2.25" dur="4.2s" begin="{i * 1.05:.2f}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;0.42;0.14;0" keyTimes="0;0.18;0.68;1" dur="4.2s" begin="{i * 1.05:.2f}s" repeatCount="indefinite"/>'
+            f'</rect></g>'
+        )
+
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Hi, I'm Akshay Kumar Modi — About Me">
   <defs>
     <clipPath id="introClip">
       <rect x="0" y="0" width="{w}" height="{h}" rx="24"/>
+    </clipPath>
+    <clipPath id="introPortalReveal">
+      <circle cx="915" cy="246" r="1320">
+        <animate attributeName="r" values="65;1320" dur="1.7s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+      </circle>
+    </clipPath>
+    <clipPath id="monitorPortalMask">
+      <rect x="752" y="128" width="330" height="236" rx="10"/>
     </clipPath>
     <radialGradient id="deskLampGlow" cx="50%" cy="22%" r="60%">
       <stop offset="0%" stop-color="#f7da92" stop-opacity="0.22"/>
@@ -242,38 +352,46 @@ def build_intro_animated() -> None:
   </defs>
 
   <g clip-path="url(#introClip)">
-    <image href="{uri}" x="0" y="0" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>
+    <rect x="0" y="0" width="{w}" height="{h}" fill="#0d1210"/>
+    <g clip-path="url(#introPortalReveal)">
+      <image href="{uri}" x="0" y="0" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>
 
-    <!-- Warm breathing desk lamp glow cone -->
-    <ellipse cx="1060" cy="145" rx="280" ry="220" fill="url(#deskLampGlow)">
-      <animate attributeName="opacity" values="0.35;0.9;0.35" dur="4.8s" repeatCount="indefinite"/>
-    </ellipse>
+      <!-- Warm breathing desk lamp glow cone -->
+      <ellipse cx="1060" cy="145" rx="280" ry="220" fill="url(#deskLampGlow)">
+        <animate attributeName="opacity" values="0.35;0.9;0.35" dur="4.8s" repeatCount="indefinite"/>
+      </ellipse>
 
-    <!-- Subtle blinking sage dot next to README.md (live status feel) -->
-    <circle cx="{w - 56}" cy="49" r="6" fill="#6fd189">
-      <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="{w - 56}" cy="49" r="6" fill="none" stroke="#85de9d" stroke-width="1.8" opacity="0">
-      <animate attributeName="r" values="6;15;15" dur="2.2s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.7;0;0" dur="2.2s" repeatCount="indefinite"/>
-    </circle>
+      <!-- Subtle blinking sage dot next to README.md (live status feel) -->
+      <circle cx="{w - 56}" cy="49" r="6" fill="#6fd189">
+        <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="{w - 56}" cy="49" r="6" fill="none" stroke="#85de9d" stroke-width="1.8" opacity="0">
+        <animate attributeName="r" values="6;15;15" dur="2.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;0;0" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
 
-    <!-- Subtle pulse on </> monitor screen icon -->
-    <circle cx="915" cy="246" r="36" fill="none" stroke="#a6dbb0" stroke-width="1.6" opacity="0">
-      <animate attributeName="r" values="24;48;48" dur="3.8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0.38;0;0" dur="3.8s" repeatCount="indefinite"/>
-    </circle>
+      <!-- Continuous portal zoom tunnel inside the </> desktop monitor -->
+      <g clip-path="url(#monitorPortalMask)">
+        {"".join(mon_rings)}
+      </g>
 
-    <!-- Gentle drifting mountain mist & particles -->
-    {mist_svg}
-    {"".join(mote_svg)}
+      <!-- Gentle drifting mountain mist & particles -->
+      {mist_svg}
+      {"".join(mote_svg)}
 
-    <!-- Quote card top border glint -->
-    <g clip-path="url(#qTopClip)">
-      <rect x="700" y="682" width="120" height="2.4" fill="url(#qBeam)">
-        <animate attributeName="x" values="680;1200" dur="4.6s" repeatCount="indefinite"/>
-      </rect>
+      <!-- Quote card top border glint -->
+      <g clip-path="url(#qTopClip)">
+        <rect x="700" y="682" width="120" height="2.4" fill="url(#qBeam)">
+          <animate attributeName="x" values="680;1200" dur="4.6s" repeatCount="indefinite"/>
+        </rect>
+      </g>
     </g>
+
+    <!-- Portal reveal opening edge -->
+    <circle cx="915" cy="246" r="65" fill="none" stroke="#9ad6a6" stroke-width="5" opacity="0.82">
+      <animate attributeName="r" values="65;1320" dur="1.7s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+      <animate attributeName="opacity" values="0.82;0.35;0" keyTimes="0;0.55;1" dur="1.7s" fill="freeze"/>
+    </circle>
 
     <!-- Smooth traveling border glint across top edge -->
     <rect x="-260" y="0" width="260" height="3" fill="url(#iTopBeam)">
