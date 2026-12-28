@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 56" width="1200" height="56" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="My repositories">
+<style>
+  .dot { animation: dot 2.8s ease-in-out infinite; }
+  @keyframes dot { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+</style>
+<rect width="1200" height="56" fill="#0c0a09"/>
+<rect x="2" y="14" width="5" height="28" rx="2.5" fill="#ffb03a"/>
+<text x="20" y="38" font-size="28" font-weight="800" fill="#ffffff">My repositories</text>
+<circle class="dot" cx="1052" cy="29" r="3.5" fill="#ffb03a"/>
+<text x="1066" y="34" font-size="13" font-weight="700" fill="#b9aea4" letter-spacing="1.4">6 TITLES</text>
+</svg>

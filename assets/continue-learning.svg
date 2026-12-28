@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 148" width="1200" height="148" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Continue learning: C++, Python, JavaScript, React, Git">
+<style>
+  .marquee {
+    animation: scrollRow 22s linear infinite;
+  }
+  @keyframes scrollRow {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-1470px); }
+  }
+</style>
+<defs>
+  <linearGradient id="cardShade" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.10"/>
+    <stop offset="100%" stop-color="#0c0a09" stop-opacity="0.48"/>
+  </linearGradient>
+  <linearGradient id="edgeL" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#0c0a09"/>
+    <stop offset="100%" stop-color="#0c0a09" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="edgeR" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#0c0a09" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#0c0a09"/>
+  </linearGradient>
+</defs>
+<rect width="1200" height="148" fill="#0c0a09"/>
+<g class="marquee">
+  
+  <g transform="translate(0, 10)">
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="#0e5950"/>
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="url(#cardShade)"/>
+    <text x="20" y="48" font-size="29" font-weight="800" fill="#ffffff">C++</text>
+    <text x="20" y="72" font-size="13.5" font-weight="500" fill="#f3ebe2" fill-opacity="0.88">Systems &amp; DSA</text>
+    <text x="256" y="94" text-anchor="end" font-size="11" font-weight="700" fill="#ffb03a">34%</text>
+    <rect x="0" y="114" width="276" height="5" rx="2.5" fill="#3a332e"/>
+    <rect x="0" y="114" width="93" height="5" rx="2.5" fill="#ffb03a"/>
+  </g>
+  <g transform="translate(294, 10)">
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="#8a6118"/>
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="url(#cardShade)"/>
+    <text x="20" y="48" font-size="29" font-weight="800" fill="#ffffff">Python</text>
+    <text x="20" y="72" font-size="13.5" font-weight="500" fill="#f3ebe2" fill-opacity="0.88">AI/ML &amp; APIs</text>
+    <text x="256" y="94" text-anchor="end" font-size="11" font-weight="700" fill="#ffb03a">56%</text>
+    <rect x="0" y="114" width="276" height="5" rx="2.5" fill="#3a332e"/>
+    <rect x="0" y="114" width="154" height="5" rx="2.5" fill="#ffb03a"/>
+  </g>
+  <g transform="translate(588, 10)">
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="#8f6f12"/>
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="url(#cardShade)"/>
+    <text x="20" y="48" font-size="29" font-weight="800" fill="#ffffff">JavaScript</text>
+    <text x="20" y="72" font-size="13.5" font-weight="500" fill="#f3ebe2" fill-opacity="0.88">Web Logic</text>
+    <text x="256" y="94" text-anchor="end" font-size="11" font-weight="700" fill="#ffb03a">66%</text>
+    <rect x="0" y="114" width="276" height="5" rx="2.5" fill="#3a332e"/>
+    <rect x="0" y="114" width="182" height="5" rx="2.5" fill="#ffb03a"/>
+  </g>
+  <g transform="translate(882, 10)">
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="#126e63"/>
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="url(#cardShade)"/>
+    <text x="20" y="48" font-size="29" font-weight="800" fill="#ffffff">React</text>
+    <text x="20" y="72" font-size="13.5" font-weight="500" fill="#f3ebe2" fill-opacity="0.88">Frontend UI</text>
+    <text x="256" y="94" text-anchor="end" font-size="11" font-weight="700" fill="#ffb03a">62%</text>
+    <rect x="0" y="114" width="276" height="5" rx="2.5" fill="#3a332e"/>
+    <rect x="0" y="114" width="171" height="5" rx="2.5" fill="#ffb03a"/>
+  </g>
+  <g transform="translate(1176, 10)">
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="#a9432a"/>
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="url(#cardShade)"/>
+    <text x="20" y="48" font-size="29" font-weight="800" fill="#ffffff">Git</text>
+    <text x="20" y="72" font-size="13.5" font-weight="500" fill="#f3ebe2" fill-opacity="0.88">Version Control</text>
+    <text x="256" y="94" text-anchor="end" font-size="11" font-weight="700" fill="#ffb03a">78%</text>
+    <rect x="0" y="114" width="276" height="5" rx="2.5" fill="#3a332e"/>
+    <rect x="0" y="114" width="215" height="5" rx="2.5" fill="#ffb03a"/>
+  </g>
+  <g transform="translate(1470, 10)">
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="#0e5950"/>
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="url(#cardShade)"/>
+    <text x="20" y="48" font-size="29" font-weight="800" fill="#ffffff">C++</text>
+    <text x="20" y="72" font-size="13.5" font-weight="500" fill="#f3ebe2" fill-opacity="0.88">Systems &amp; DSA</text>
+    <text x="256" y="94" text-anchor="end" font-size="11" font-weight="700" fill="#ffb03a">34%</text>
+    <rect x="0" y="114" width="276" height="5" rx="2.5" fill="#3a332e"/>
+    <rect x="0" y="114" width="93" height="5" rx="2.5" fill="#ffb03a"/>
+  </g>
+  <g transform="translate(1764, 10)">
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="#8a6118"/>
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="url(#cardShade)"/>
+    <text x="20" y="48" font-size="29" font-weight="800" fill="#ffffff">Python</text>
+    <text x="20" y="72" font-size="13.5" font-weight="500" fill="#f3ebe2" fill-opacity="0.88">AI/ML &amp; APIs</text>
+    <text x="256" y="94" text-anchor="end" font-size="11" font-weight="700" fill="#ffb03a">56%</text>
+    <rect x="0" y="114" width="276" height="5" rx="2.5" fill="#3a332e"/>
+    <rect x="0" y="114" width="154" height="5" rx="2.5" fill="#ffb03a"/>
+  </g>
+  <g transform="translate(2058, 10)">
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="#8f6f12"/>
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="url(#cardShade)"/>
+    <text x="20" y="48" font-size="29" font-weight="800" fill="#ffffff">JavaScript</text>
+    <text x="20" y="72" font-size="13.5" font-weight="500" fill="#f3ebe2" fill-opacity="0.88">Web Logic</text>
+    <text x="256" y="94" text-anchor="end" font-size="11" font-weight="700" fill="#ffb03a">66%</text>
+    <rect x="0" y="114" width="276" height="5" rx="2.5" fill="#3a332e"/>
+    <rect x="0" y="114" width="182" height="5" rx="2.5" fill="#ffb03a"/>
+  </g>
+  <g transform="translate(2352, 10)">
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="#126e63"/>
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="url(#cardShade)"/>
+    <text x="20" y="48" font-size="29" font-weight="800" fill="#ffffff">React</text>
+    <text x="20" y="72" font-size="13.5" font-weight="500" fill="#f3ebe2" fill-opacity="0.88">Frontend UI</text>
+    <text x="256" y="94" text-anchor="end" font-size="11" font-weight="700" fill="#ffb03a">62%</text>
+    <rect x="0" y="114" width="276" height="5" rx="2.5" fill="#3a332e"/>
+    <rect x="0" y="114" width="171" height="5" rx="2.5" fill="#ffb03a"/>
+  </g>
+  <g transform="translate(2646, 10)">
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="#a9432a"/>
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="url(#cardShade)"/>
+    <text x="20" y="48" font-size="29" font-weight="800" fill="#ffffff">Git</text>
+    <text x="20" y="72" font-size="13.5" font-weight="500" fill="#f3ebe2" fill-opacity="0.88">Version Control</text>
+    <text x="256" y="94" text-anchor="end" font-size="11" font-weight="700" fill="#ffb03a">78%</text>
+    <rect x="0" y="114" width="276" height="5" rx="2.5" fill="#3a332e"/>
+    <rect x="0" y="114" width="215" height="5" rx="2.5" fill="#ffb03a"/>
+  </g>
+  <g transform="translate(2940, 10)">
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="#0e5950"/>
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="url(#cardShade)"/>
+    <text x="20" y="48" font-size="29" font-weight="800" fill="#ffffff">C++</text>
+    <text x="20" y="72" font-size="13.5" font-weight="500" fill="#f3ebe2" fill-opacity="0.88">Systems &amp; DSA</text>
+    <text x="256" y="94" text-anchor="end" font-size="11" font-weight="700" fill="#ffb03a">34%</text>
+    <rect x="0" y="114" width="276" height="5" rx="2.5" fill="#3a332e"/>
+    <rect x="0" y="114" width="93" height="5" rx="2.5" fill="#ffb03a"/>
+  </g>
+  <g transform="translate(3234, 10)">
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="#8a6118"/>
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="url(#cardShade)"/>
+    <text x="20" y="48" font-size="29" font-weight="800" fill="#ffffff">Python</text>
+    <text x="20" y="72" font-size="13.5" font-weight="500" fill="#f3ebe2" fill-opacity="0.88">AI/ML &amp; APIs</text>
+    <text x="256" y="94" text-anchor="end" font-size="11" font-weight="700" fill="#ffb03a">56%</text>
+    <rect x="0" y="114" width="276" height="5" rx="2.5" fill="#3a332e"/>
+    <rect x="0" y="114" width="154" height="5" rx="2.5" fill="#ffb03a"/>
+  </g>
+  <g transform="translate(3528, 10)">
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="#8f6f12"/>
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="url(#cardShade)"/>
+    <text x="20" y="48" font-size="29" font-weight="800" fill="#ffffff">JavaScript</text>
+    <text x="20" y="72" font-size="13.5" font-weight="500" fill="#f3ebe2" fill-opacity="0.88">Web Logic</text>
+    <text x="256" y="94" text-anchor="end" font-size="11" font-weight="700" fill="#ffb03a">66%</text>
+    <rect x="0" y="114" width="276" height="5" rx="2.5" fill="#3a332e"/>
+    <rect x="0" y="114" width="182" height="5" rx="2.5" fill="#ffb03a"/>
+  </g>
+  <g transform="translate(3822, 10)">
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="#126e63"/>
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="url(#cardShade)"/>
+    <text x="20" y="48" font-size="29" font-weight="800" fill="#ffffff">React</text>
+    <text x="20" y="72" font-size="13.5" font-weight="500" fill="#f3ebe2" fill-opacity="0.88">Frontend UI</text>
+    <text x="256" y="94" text-anchor="end" font-size="11" font-weight="700" fill="#ffb03a">62%</text>
+    <rect x="0" y="114" width="276" height="5" rx="2.5" fill="#3a332e"/>
+    <rect x="0" y="114" width="171" height="5" rx="2.5" fill="#ffb03a"/>
+  </g>
+  <g transform="translate(4116, 10)">
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="#a9432a"/>
+    <rect x="0" y="0" width="276" height="106" rx="10" fill="url(#cardShade)"/>
+    <text x="20" y="48" font-size="29" font-weight="800" fill="#ffffff">Git</text>
+    <text x="20" y="72" font-size="13.5" font-weight="500" fill="#f3ebe2" fill-opacity="0.88">Version Control</text>
+    <text x="256" y="94" text-anchor="end" font-size="11" font-weight="700" fill="#ffb03a">78%</text>
+    <rect x="0" y="114" width="276" height="5" rx="2.5" fill="#3a332e"/>
+    <rect x="0" y="114" width="215" height="5" rx="2.5" fill="#ffb03a"/>
+  </g>
+</g>
+<rect x="0" y="0" width="44" height="148" fill="url(#edgeL)"/>
+<rect x="1156" y="0" width="44" height="148" fill="url(#edgeR)"/>
+</svg>

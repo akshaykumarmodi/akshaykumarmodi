@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282 68" width="282" height="68" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="GitHub">
+<style>
+  .b { animation: bglow 5s ease-in-out infinite; }
+  @keyframes bglow { 0%, 100% { stroke-opacity: 0.45; } 50% { stroke-opacity: 1; } }
+</style>
+<rect width="282" height="68" fill="#0c0a09"/>
+<rect class="b" x="2" y="2" width="278" height="64" rx="12" fill="#161210" stroke="#0f7c6c" stroke-width="1.5"/>
+<circle cx="34" cy="34" r="14" fill="none" stroke="#0f7c6c" stroke-width="2"/><path d="M27 38c0-4 2-7 7-7s7 3 7 7" fill="none" stroke="#fff" stroke-width="2"/><circle cx="31" cy="30" r="1.4" fill="#fff"/><circle cx="37" cy="30" r="1.4" fill="#fff"/>
+<text x="64" y="33" font-size="16.5" font-weight="700" fill="#ffffff">GitHub</text>
+<text x="64" y="51" font-size="12" font-weight="500" fill="#b9aea4">akshaykumarmodi</text>
+<text x="262" y="40" text-anchor="end" font-size="16" font-weight="700" fill="#ffb03a">&#8594;</text>
+</svg>
