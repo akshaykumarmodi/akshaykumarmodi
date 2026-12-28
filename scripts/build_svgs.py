@@ -69,12 +69,29 @@ def build_nav_bar() -> str:
             )
         if active:
             items.append(
-                f'<rect x="{x - 10}" y="{h - 3}" width="110" height="3" rx="1.5" fill="#63b579"/>'
+                f'<rect x="{x - 10}" y="{h - 3}" width="110" height="3" rx="1.5" fill="#63b579">'
+                f'<animate attributeName="opacity" values="0.75;1;0.75" dur="2.8s" repeatCount="indefinite"/></rect>'
             )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Profile navigation overview">
-  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="#101513" stroke="#233229" stroke-width="1"/>
-  {"".join(items)}
+  <defs>
+    <linearGradient id="navSweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#63b579" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#a8deb2" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#63b579" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="navClip">
+      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#navClip)">
+    <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="#101513"/>
+    {"".join(items)}
+    <rect x="-240" y="0" width="240" height="1.8" fill="url(#navSweep)">
+      <animate attributeName="x" values="-240;{w + 40}" dur="7.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="none" stroke="#233229" stroke-width="1"/>
 </svg>
 '''
 
@@ -123,10 +140,13 @@ def build_tech_stack() -> str:
                 px = gx
                 py = 112 + 2 * 62
                 pw = 356
+            delay = (i * 0.65) + (gx / 1200.0 * 1.4)
             cols_svg.append(f'''
   <g transform="translate({px}, {py})">
     <rect x="0" y="0" width="{pw}" height="52" rx="9" fill="#131a16" stroke="#25362d" stroke-width="1.1"/>
-    <rect x="0" y="13" width="3" height="26" rx="1.5" fill="#5da972"/>
+    <rect x="0" y="13" width="3" height="26" rx="1.5" fill="#5da972">
+      <animate attributeName="fill" values="#4d8f61;#9ad8a7;#4d8f61" dur="4.2s" begin="{delay:.2f}s" repeatCount="indefinite"/>
+    </rect>
     <text x="15" y="23" fill="#edf4ef" font-size="13.5" font-weight="600" font-family="{FONT}">{esc(name)}</text>
     <text x="15" y="40" fill="#869b8e" font-size="11" font-family="{FONT}">{esc(sub)}</text>
   </g>''')
@@ -138,13 +158,20 @@ def build_tech_stack() -> str:
       <stop offset="100%" stop-color="#0c110f"/>
     </linearGradient>
     <linearGradient id="tsbar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#5da972" stop-opacity="0.7"/>
-      <stop offset="40%" stop-color="#89c998" stop-opacity="0.2"/>
+      <stop offset="0%" stop-color="#5da972" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#a8deb2" stop-opacity="0.88"/>
       <stop offset="100%" stop-color="#5da972" stop-opacity="0"/>
     </linearGradient>
+    <clipPath id="tsTopClip">
+      <rect x="16" y="0" width="{w - 32}" height="4"/>
+    </clipPath>
   </defs>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="14" fill="url(#tsbg)" stroke="#25362d" stroke-width="1.5"/>
-  <rect x="24" y="1" width="320" height="2" rx="1" fill="url(#tsbar)"/>
+  <g clip-path="url(#tsTopClip)">
+    <rect x="-260" y="1" width="260" height="2" rx="1" fill="url(#tsbar)">
+      <animate attributeName="x" values="-260;{w + 40}" dur="6s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 
   <g transform="translate(30, 26)" fill="none" stroke="#7ec48d" stroke-width="1.9" stroke-linejoin="round">
     <polygon points="10,1 19,6 10,11 1,6"/>
@@ -199,12 +226,14 @@ def build_project_card(
       <stop offset="100%" stop-color="#0d1210"/>
     </linearGradient>
     <radialGradient id="pglow" cx="92%" cy="10%" r="55%">
-      <stop offset="0%" stop-color="{accent}" stop-opacity="0.12"/>
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="12" fill="url(#pbg)" stroke="#25362d" stroke-width="1.5"/>
-  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="12" fill="url(#pglow)"/>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="12" fill="url(#pglow)">
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="4.4s" repeatCount="indefinite"/>
+  </rect>
 
   <!-- Icon & Header -->
   <rect x="26" y="24" width="42" height="42" rx="10" fill="#151f1a" stroke="#2a3d33" stroke-width="1.2"/>
@@ -215,7 +244,9 @@ def build_project_card(
 
   <!-- Repo Arrow Badge -->
   <rect x="{w - 102}" y="26" width="76" height="28" rx="14" fill="#16211b" stroke="#2e4538" stroke-width="1"/>
-  <text x="{w - 64}" y="44" text-anchor="middle" fill="#b7d4be" font-size="11.5" font-weight="600" font-family="{FONT}">View →</text>
+  <text x="{w - 64}" y="44" text-anchor="middle" fill="#b7d4be" font-size="11.5" font-weight="600" font-family="{FONT}">View →
+    <animateTransform attributeName="transform" type="translate" values="0 0;3 0;0 0" dur="2.6s" repeatCount="indefinite"/>
+  </text>
 
   <!-- Description -->
   <text x="26" y="92" fill="#c7d4cc" font-size="13.5" font-family="{FONT}">{esc(desc_line1)}</text>
@@ -248,7 +279,9 @@ def build_currently_learning() -> str:
   <g transform="translate({x}, 76)">
     <rect x="0" y="0" width="272" height="76" rx="10" fill="#131a16" stroke="#25362d" stroke-width="1.2"/>
     <text x="16" y="27" fill="#6db57f" font-size="12" font-weight="700" font-family="{MONO}">{num}</text>
-    <rect x="190" y="11" width="68" height="20" rx="10" fill="#192820" stroke="#2f4d3b" stroke-width="1"/>
+    <rect x="190" y="11" width="68" height="20" rx="10" fill="#192820" stroke="#2f4d3b" stroke-width="1">
+      <animate attributeName="stroke" values="#2f4d3b;#6fbf82;#2f4d3b" dur="3.4s" begin="{i * 0.7:.1f}s" repeatCount="indefinite"/>
+    </rect>
     <text x="224" y="24.5" text-anchor="middle" fill="#94ce9f" font-size="10" font-weight="600" font-family="{FONT}">{badge}</text>
     <text x="16" y="48" fill="#f1f6f2" font-size="14" font-weight="600" font-family="{FONT}">{esc(title)}</text>
     <text x="16" y="65" fill="#8fa297" font-size="11.5" font-family="{FONT}">{esc(sub)}</text>
@@ -260,11 +293,26 @@ def build_currently_learning() -> str:
       <stop offset="0%" stop-color="#111714"/>
       <stop offset="100%" stop-color="#0d1210"/>
     </linearGradient>
+    <linearGradient id="clBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7ec48d" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#a8deb2" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#7ec48d" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clClip">
+      <rect x="16" y="0" width="{w - 32}" height="4"/>
+    </clipPath>
   </defs>
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="14" fill="url(#clbg)" stroke="#25362d" stroke-width="1.5"/>
+  <g clip-path="url(#clClip)">
+    <rect x="-220" y="1" width="220" height="2" rx="1" fill="url(#clBeam)">
+      <animate attributeName="x" values="-220;{w + 40}" dur="5.6s" begin="1.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 
   <g transform="translate(30, 26)" fill="none" stroke="#d8b96a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-    <polygon points="10,1 3,11 9.2,11 8,19 16.5,8.5 10.2,8.5" fill="#d8b96a" fill-opacity="0.22"/>
+    <polygon points="10,1 3,11 9.2,11 8,19 16.5,8.5 10.2,8.5" fill="#d8b96a" fill-opacity="0.22">
+      <animate attributeName="fill-opacity" values="0.16;0.65;0.16" dur="2.4s" repeatCount="indefinite"/>
+    </polygon>
   </g>
   <text x="58" y="42" fill="#f1f6f2" font-size="22" font-weight="700" font-family="{FONT}">Currently Learning</text>
   <text x="{w - 30}" y="41" text-anchor="end" fill="#8fa297" font-size="12.5" font-family="{FONT}">Growing consistently — one concept at a time</text>

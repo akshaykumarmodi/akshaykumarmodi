@@ -1,8 +1,8 @@
 <div align="center">
 
-<!-- 1. Top Cinematic Hero Banner -->
+<!-- 1. Top Cinematic Hero Banner (Animated SVG) -->
 <a href="https://github.com/akshaykumarmodi">
-  <img src="./assets/hero-banner.png" alt="Akshay Kumar Modi — Code. Create. Keep Growing." width="100%" />
+  <img src="./assets/hero-banner.svg" alt="Akshay Kumar Modi — Code. Create. Keep Growing." width="100%" />
 </a>
 
 <!-- 2. Profile Navigation Bar -->
@@ -11,7 +11,7 @@
 </a>
 
 <!-- 3. Main 3-Column Profile Dashboard (Left Profile | Center Intro & About | Right Stats & Trophies) -->
-<p align="center"><a href="https://github.com/akshaykumarmodi"><img src="./assets/profile-card.png" alt="Akshay Kumar Modi Profile Card" width="22.8%" align="top" /></a>&nbsp;<a href="#featured-projects"><img src="./assets/intro-about-card.png" alt="Hi, I'm Akshay Kumar Modi — About Me" width="50.8%" align="top" /></a>&nbsp;<a href="https://github.com/akshaykumarmodi?tab=achievements"><img src="./assets/right-sidebar.svg" alt="Live GitHub Stats and Verified Achievements" width="22.8%" align="top" /></a></p>
+<p align="center"><a href="https://github.com/akshaykumarmodi"><img src="./assets/profile-card.svg" alt="Akshay Kumar Modi Profile Card" width="22.8%" align="top" /></a>&nbsp;<a href="#featured-projects"><img src="./assets/intro-about-card.svg" alt="Hi, I'm Akshay Kumar Modi — About Me" width="50.8%" align="top" /></a>&nbsp;<a href="https://github.com/akshaykumarmodi?tab=achievements"><img src="./assets/right-sidebar.svg" alt="Live GitHub Stats and Verified Achievements" width="22.8%" align="top" /></a></p>
 
 <!-- 4. Verified Social & Quick Links -->
 <p align="center">

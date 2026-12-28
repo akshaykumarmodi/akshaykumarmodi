@@ -411,9 +411,16 @@ def render_right_sidebar_svg(stats: dict) -> str:
             color = LEVEL_COLORS.get(level, "#18221d")
             x = grid_x + wi * (cell + gap)
             y = grid_y + di * (cell + gap)
-            cells_svg.append(
-                f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="0.95" fill="{color}"/>'
-            )
+            if level != "NONE":
+                delay = ((wi * 0.13) + (di * 0.21)) % 3.6
+                cells_svg.append(
+                    f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="0.95" fill="{color}">'
+                    f'<animate attributeName="opacity" values="0.72;1;0.72" dur="3.6s" begin="{delay:.2f}s" repeatCount="indefinite"/></rect>'
+                )
+            else:
+                cells_svg.append(
+                    f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="0.95" fill="{color}"/>'
+                )
 
     rows = [
         ("commits", "Total Commits", f"{stats['total_commits_year']}"),
@@ -485,8 +492,14 @@ def render_right_sidebar_svg(stats: dict) -> str:
 
     earned = f'''
     <g transform="translate(50, {trophy_y + 84})">
-      <circle cx="0" cy="0" r="25" fill="url(#rsBadgeGlow)"/>
+      <circle cx="0" cy="0" r="25" fill="url(#rsBadgeGlow)">
+        <animate attributeName="r" values="23;29;23" dur="3.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="3.2s" repeatCount="indefinite"/>
+      </circle>
       <circle cx="0" cy="0" r="21" fill="#141e18" stroke="#6db37f" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="22.5" fill="none" stroke="#9ed8aa" stroke-width="1.2" stroke-dasharray="16 125">
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="5.5s" repeatCount="indefinite"/>
+      </circle>
       <image href="{badge_uri}" x="-18" y="-18" width="36" height="36" preserveAspectRatio="xMidYMid meet"/>
       <text x="0" y="33" text-anchor="middle" fill="#eaf3ec" font-size="8.6" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Quickdraw</text>
       <text x="0" y="43" text-anchor="middle" fill="#7ec48d" font-size="7.4" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Earned</text>
@@ -499,26 +512,45 @@ def render_right_sidebar_svg(stats: dict) -> str:
       <stop offset="100%" stop-color="#0d1210"/>
     </linearGradient>
     <linearGradient id="rsTopGlow" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#5da972" stop-opacity="0.55"/>
-      <stop offset="65%" stop-color="#7ec48d" stop-opacity="0.1"/>
+      <stop offset="0%" stop-color="#5da972" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#a6dbb0" stop-opacity="0.88"/>
       <stop offset="100%" stop-color="#5da972" stop-opacity="0"/>
     </linearGradient>
     <radialGradient id="rsBadgeGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#7ec48d" stop-opacity="0.38"/>
+      <stop offset="0%" stop-color="#7ec48d" stop-opacity="0.45"/>
       <stop offset="100%" stop-color="#7ec48d" stop-opacity="0"/>
     </radialGradient>
+    <clipPath id="rsTopClip">
+      <rect x="12" y="0" width="{w - 24}" height="4"/>
+    </clipPath>
   </defs>
 
   <!-- Card 1: GitHub Stats -->
   <rect x="0.75" y="0.75" width="{w - 1.5}" height="{stats_h - 1.5}" rx="12" fill="url(#rsBg1)" stroke="#25362d" stroke-width="1.4"/>
-  <rect x="16" y="1" width="128" height="2" rx="1" fill="url(#rsTopGlow)"/>
+  <g clip-path="url(#rsTopClip)">
+    <rect x="-120" y="1" width="120" height="2" rx="1" fill="url(#rsTopGlow)">
+      <animate attributeName="x" values="-120;{w + 20}" dur="4.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 
   <g transform="translate(18, 19)">
-    <rect x="0" y="7.5" width="3.2" height="6.8" rx="1" fill="#4f9966"/>
-    <rect x="5" y="3.5" width="3.2" height="10.8" rx="1" fill="#77be87"/>
-    <rect x="10" y="0" width="3.2" height="14.3" rx="1" fill="#9fd6aa"/>
+    <rect x="0" y="7.5" width="3.2" height="6.8" rx="1" fill="#4f9966">
+      <animate attributeName="height" values="6.8;10.5;6.8" dur="2.2s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="7.5;3.8;7.5" dur="2.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="5" y="3.5" width="3.2" height="10.8" rx="1" fill="#77be87">
+      <animate attributeName="height" values="10.8;7.2;10.8" dur="2.2s" begin="0.4s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="3.5;7.1;3.5" dur="2.2s" begin="0.4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="10" y="0" width="3.2" height="14.3" rx="1" fill="#9fd6aa">
+      <animate attributeName="height" values="14.3;9.6;14.3" dur="2.2s" begin="0.8s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="0;4.7;0" dur="2.2s" begin="0.8s" repeatCount="indefinite"/>
+    </rect>
     <text x="21" y="13" fill="#f1f6f2" font-size="15.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">GitHub Stats</text>
   </g>
+  <circle cx="{w - 69}" cy="27.5" r="2.8" fill="#6fd189">
+    <animate attributeName="opacity" values="1;0.25;1" dur="1.9s" repeatCount="indefinite"/>
+  </circle>
   <text x="{w - 18}" y="31" text-anchor="end" fill="#729c7e" font-size="9.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">live data</text>
   <line x1="18" y1="45" x2="{w - 18}" y2="45" stroke="#213028" stroke-width="1"/>
 

@@ -5,12 +5,14 @@
       <stop offset="100%" stop-color="#0d1210"/>
     </linearGradient>
     <radialGradient id="pglow" cx="92%" cy="10%" r="55%">
-      <stop offset="0%" stop-color="#75b886" stop-opacity="0.12"/>
+      <stop offset="0%" stop-color="#75b886" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#75b886" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect x="0.75" y="0.75" width="586.5" height="196.5" rx="12" fill="url(#pbg)" stroke="#25362d" stroke-width="1.5"/>
-  <rect x="0.75" y="0.75" width="586.5" height="196.5" rx="12" fill="url(#pglow)"/>
+  <rect x="0.75" y="0.75" width="586.5" height="196.5" rx="12" fill="url(#pglow)">
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="4.4s" repeatCount="indefinite"/>
+  </rect>
 
   <!-- Icon & Header -->
   <rect x="26" y="24" width="42" height="42" rx="10" fill="#151f1a" stroke="#2a3d33" stroke-width="1.2"/>
@@ -21,7 +23,9 @@
 
   <!-- Repo Arrow Badge -->
   <rect x="486" y="26" width="76" height="28" rx="14" fill="#16211b" stroke="#2e4538" stroke-width="1"/>
-  <text x="524" y="44" text-anchor="middle" fill="#b7d4be" font-size="11.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">View →</text>
+  <text x="524" y="44" text-anchor="middle" fill="#b7d4be" font-size="11.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">View →
+    <animateTransform attributeName="transform" type="translate" values="0 0;3 0;0 0" dur="2.6s" repeatCount="indefinite"/>
+  </text>
 
   <!-- Description -->
   <text x="26" y="92" fill="#c7d4cc" font-size="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">Civic complaint triage with semantic deduplication, SLA</text>
